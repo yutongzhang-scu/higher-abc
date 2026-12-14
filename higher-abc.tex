@@ -1,0 +1,467 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A conditional higher abc bound without exceptional nondegenerate tuples},
+ pdfauthor={Yutong Zhang and Yaoran Yang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\title[A conditional higher abc bound]{A conditional higher \(abc\) bound without exceptional nondegenerate tuples}
+\author{Yutong Zhang}
+\author{Yaoran Yang}
+\address{School of Mathematics, Sichuan University, Chengdu, China}
+\date{}
+\begin{abstract}
+Assume the truncated Vojta inequality for rational points. For every
+primitive \(n\)-tuple of nonzero integers with sum zero and no nonempty
+proper vanishing subsum, we bound the maximum absolute value of its entries
+by a constant times the radical of their product raised to the power
+\(\binom{n-1}{2}+\epsilon\), for every \(\epsilon>0\).
+This implies Browkin's strong \(n\)-conjecture and gives the sharp
+four-term limsup \(3\) conjectured by Browkin and Brzezi\'nski.
+The geometric argument uses all constant linear relations among the
+coordinate sections on each exceptional subvariety to construct a
+logarithmic determinant. For five and six terms, the limsup of the ratio
+of the logarithmic height to the logarithmic radical is rational and
+equals the corresponding limsup on a single curve.
+\end{abstract}
+\maketitle
+
+\section{Two different coprimality conditions}
+Write $\operatorname{rad}(m)=\prod_{p\mid m}p$ for $m\ne0$. For a tuple $a$ of $n\ge3$ nonzero integers of sum zero put
+\[
+ h(a)=\log\max_i|a_i|,\qquad R(a)=\log\operatorname{rad}\Big(\prod_i a_i\Big),
+ \qquad B_n=\binom{n-1}{2}.
+\]
+Call the tuple \emph{primitive} if $\gcd(a_1,\ldots,a_n)=1$ and \emph{nondegenerate} if no nonempty proper subsum vanishes. Write $A(n)$ for primitive nondegenerate tuples and $B(n)$ for pairwise coprime tuples, allowing vanishing subsums in the latter set. Since $R(a)=0$ exactly when $h(a)=0$, we form the quotient only for $h(a)>0$. For either set $\mathcal S$ write $Q_{\mathcal S}$ for the upper limit of $h(a)/R(a)$ as $h(a)\to\infty$ within $\mathcal S$.
+
+Browkin and Brzezi\'nski \cite{bb} predict $Q_{A(n)}=2n-5$. Browkin's strong $n$-conjecture asks for $Q_{B(n)}<\infty$ \cite{browkin,hks}. Under Hypothesis~\ref{hyp:v} we prove
+\[
+ Q_{A(n)}\le B_n,\qquad Q_{B(n)}\le B_n,\qquad Q_{A(4)}=3.
+\]
+For $n\ge5$ the difference $B_n-(2n-5)=(n-3)(n-4)/2$ is positive. Our bound does not determine $Q_{A(n)}$ for $n\ge5$.
+
+The geometric results of Section~\ref{sec:geo} are unconditional.
+The arithmetic upper bounds depend on Hypothesis~\ref{hyp:v}.
+
+On the hyperplane $H=\{\sum_i x_i=0\}$, the coordinate hyperplanes
+cut out a simple normal crossings divisor $D_H$ with
+$K_H+D_H\sim\mathcal O_H(1)$. Thus Hypothesis~\ref{hyp:v} gives the
+coefficient $1+\epsilon$ off a proper closed subset. Vojta's four-term
+example \cite[pp.~7--8]{vojta} shows that the same coefficient cannot hold on all of $H$ for arbitrarily small $\epsilon>0$.
+The determinant construction is related to the function field estimates of
+Brownawell and Masser \cite{bm}, the rank bound of
+\cite[Theorem 2.2]{deb}, and the relative Wronskian of
+\cite[Theorem 3.1]{goel}. Henriksson \cite[Lemma 4]{hen} also uses all
+constant relations. For subvarieties spanning $H$, we take the exterior
+product of the first-order rows in Proposition~\ref{prop:dim} to improve
+the bound on the tensor power.
+
+\section{A logarithmic determinant with several relations}\label{sec:geo}
+
+For the geometric argument, let $k$ be an algebraically closed field of
+characteristic zero.  Let $Y$ be smooth, integral and projective of
+dimension $d>0$ over $k$. Let $s_1,\ldots,s_n$ be nonzero sections
+generating a line bundle $L$, and assume that the corresponding morphism to
+$\mathbf P^{n-1}$ is generically finite onto its image. Assume also that
+\[
+  \sum_i s_i=0,\qquad \sum_{i\in I}s_i\ne0
+  \quad(\varnothing\ne I\subsetneq\{1,\ldots,n\}).
+\]
+Here the inequalities mean nonvanishing as sections. The reduced union
+$D$ of the zero divisors of the $s_i$ is assumed to have simple normal
+crossings. Write $A=\det\Omega^1_Y(\log D)=\mathcal O_Y(K_Y+D)$, and
+$r=\dim_k\langle s_1,\ldots,s_n\rangle$.
+
+\begin{lemma}\label{lem:det}
+There is an integer $m$ with $1\le m\le\binom r2$ such that
+$H^0(Y,A^{\otimes m}\otimes L^{-1})\ne0$.
+\end{lemma}
+
+\begin{proof}
+Put $F=k(Y)$, $f_i=s_i/s_n$ and
+$R=\{c\in k^n:\sum_i c_i f_i=0\}$. Thus $\dim_k R=n-r$ and
+$\mathbf1=(1,\ldots,1)\in R$. Since $F$ is finite separable over
+$k(f_1,\ldots,f_n)$, the global forms $d\log f_i$ span
+$\Omega^1_{F/k}$. Choose a
+subset of $d$ such forms which is a basis at the generic point. Its $(d-1)$-fold wedges,
+omitting one term at a time, give sections
+\[
+  V_j\in H^0(Y,\wedge^{d-1}\Omega^1_Y(\log D))
+     =H^0(Y,T_Y(-\log D)\otimes A),\qquad 1\le j\le d.
+\]
+For $d=1$ the empty wedge is $1$.  In a local frame $e$ of $A$ write
+$V_j=\delta_j\otimes e$. The $\delta_j$ are regular logarithmic vector
+fields and form an $F$-basis of $\operatorname{Der}_k F$ at the generic point.
+
+\smallskip
+\noindent\emph{The rank calculation.}
+Work first in one frame at the generic point. For a word $w$ in the
+$\delta_j$ let $\delta_w$ denote the composition, with the empty word
+acting as the identity. Write $W_t\subset F^n$ for the span over $F$ of
+\[
+   (c_i\delta_w f_i)_{i=1}^n,\qquad c\in R,\quad |w|\le t.
+\]
+Every row has sum zero. We have $\dim_F W_0=n-r$. If $W_t=W_{t+1}$,
+the product rule makes $W_t$ stable under all $\delta_j$. A reduced
+row-echelon basis of $W_t$ then has entries in $k$. Indeed, each derivative
+of each basis vector lies in $W_t$ and is zero in every pivot column, so
+vanishes. The joint constants are $k$ since the derivations span and $k$
+is algebraically closed in $F$.
+
+For a constant vector $b\in k^n$ annihilating this stable space, comparison
+with the order-zero rows gives
+$\operatorname{diag}(b)R\subset R$. Since $\mathbf1\in R$,
+$(P(b_i))_i\in R$ for every polynomial $P\in k[T]$. If the coordinates
+of $b$ take two or more values, interpolation gives the indicator of one
+nonempty proper level set in $R$, contradicting the subsum hypothesis.
+Thus only constant multiples of $\mathbf1$ annihilate the stable space
+over $k$. Its constant basis implies that its dimension over $F$ is $n-1$.
+
+It follows that the dimension increases at each step until reaching
+$n-1$. Extend a basis of rows of $W_0$ to bases of successive $W_t$,
+using actual rows at every step. The resulting $n-1$ rows have
+$r-1$ positive orders, whose $j$th smallest is at most $j$. Their
+sum $m$ lies between $1$ and $\binom r2$, since the image has dimension $d$ and lies in $\mathbf P^{r-1}$, so $r\ge d+1\ge2$.
+
+\smallskip
+\noindent\emph{Regularity and gluing.}
+Keep the selected words and relation vectors, and in each local frame
+form the matrix $M_e$ with the corresponding normalized rows
+\[
+  \left(c_i\frac{\delta_w f_i}{f_i}\right)_{i=1}^n .
+\]
+These entries are regular even at the boundary. Indeed, $f_i$ is locally
+a unit times a Laurent monomial in boundary parameters, so each
+$\delta_j f_i/f_i$ is regular. For $g=\delta_w f_i/f_i$ the next quotient
+is $\delta_jg+g\,\delta_j f_i/f_i$, which proves the assertion inductively.
+
+When $e'=u e$, each new vector field is $u^{-1}\delta_j$. The order-$q$
+row in the new frame equals $u^{-q}$ times the old row plus an
+$F$-linear combination of lower-order rows with the same relation vector,
+by the product rule. Applying this formula in both directions to all
+candidate rows shows that each filtered row space is independent of the
+frame. Normalization multiplies every row on the right by the same
+invertible diagonal matrix over $F$. Hence the selected rows of orders
+less than $q$ span the lower-order corrections. In increasing order of
+length the change of rows is block lower triangular, with diagonal blocks
+$u^{-q}I$. Each signed maximal minor therefore transforms by $u^{-m}$. These
+identities hold as regular functions on overlaps since they hold at the
+generic point. Hence the signed maximal minors define sections
+$p_i\in H^0(Y,A^{\otimes m})$.
+
+Over $F$, the matrix has rank $n-1$ and kills $(f_i)_i$. Its signed
+cofactor vector is therefore nonzero and proportional to $(f_i)_i$.
+Thus $p_i s_j=p_j s_i$ everywhere. On $\{s_i\ne0\}$ the quotient
+$p_i/s_i$ is regular, and these quotients agree wherever both are defined.
+The open sets cover $Y$, giving the nonzero section required.
+\end{proof}
+
+
+\subsection{A refinement for the full linear span}
+\begin{proposition}\label{prop:dim}
+If $r=n-1$, the integer $m$ in Lemma~\ref{lem:det} may be taken at most $\binom{n-d}{2}$.
+\end{proposition}
+\begin{proof}
+Here $R=k\mathbf 1$. After normalization the rows of order zero and one are
+\[
+ \mathbf 1,\qquad (\delta_j f_i/f_i)_{i=1}^n\quad(1\le j\le d).
+\]
+They are independent. The final coordinate of each derivative row is zero since $f_n=1$, and the logarithmic differentials span the cotangent space at the generic point. Start the adapted basis with these $d+1$ rows. There are $n-2-d$ further rows, with orders $q_j\le j+1$ for $1\le j\le n-2-d$.
+
+Use a local frame $e$ of $A$. Now replace the $d$ first derivative rows by the normalized derivative rows taken along a local basis of the logarithmic tangent bundle whose exterior product is dual to $e$. Such a basis exists locally by rescaling one member by a unit. The resulting minors are regular and generically nonzero as a vector, since the replaced rows span the same space generically. For the higher-order rows continue to use the original words in $V_j/e$. The lower-order row spaces over $F$ are unchanged by the replacement. Under $e'=u e$ the changes among the $d$ first derivative rows have determinant $u^{-1}$, while the higher rows still change by $u^{-q_j}$ modulo the preceding rows. Hence the minors now give sections of $A^{\otimes m}$ with
+\[
+ m=1+\sum_j q_j\ \le\ 1+\sum_{j=1}^{n-2-d}(j+1)=\binom{n-d}{2}.
+\]
+The common kernel and the gluing of cofactor quotients are unchanged.
+\end{proof}
+
+For $d=n-2$ we obtain $m=1$. If $n\ge4$ and either $d\ge2$ or
+$r\le n-2$, we may take $m\le\binom{n-2}{2}$, by the proposition
+when $r=n-1$ and by Lemma~\ref{lem:det} otherwise.
+
+\section{Removing the exceptional loci}
+
+We use the absolute logarithmic Weil height and its usual functoriality \cite{hs}.
+
+\begin{hypothesis}\label{hyp:v}
+Let $Y$ be a smooth geometrically integral projective variety over
+$\mathbf Q$, $D$ a reduced simple normal crossings divisor on $Y$, and
+$L$ a big line bundle on $Y$. For every rational $\eta>0$ there are
+a proper closed $\mathbf Q$-subset $Z\subsetneq Y$ containing
+$\operatorname{Supp}D$ and a constant $C$ such that
+\[
+ h_{K_Y+D}(y)\le N^{(1)}(D,y)+\eta h_L(y)+C
+ \qquad\text{for all }y\in(Y\setminus Z)(\mathbf Q).
+\]
+Here $N^{(1)}(D,y)$ is the sum of $\log p$ over primes outside a
+fixed finite set at which $y$ reduces into the closure of $D$ on a
+fixed proper model. Each prime is counted once.
+\end{hypothesis}
+This is the rational-point case of the truncated Vojta inequality
+in \cite[Theorem A]{oai}. Taking $K=F=\mathbf Q$ and degree bound
+one makes the logarithmic discriminant term vanish.
+
+\begin{theorem}\label{thm:height}
+Under this hypothesis, fix $n\ge3$ and $\epsilon>0$, and put
+$B_n=\binom{n-1}2$. All primitive integer tuples $a$ with nonzero entries
+summing to zero and no proper nonempty zero subsum satisfy
+\[
+  \log\max_i |a_i|
+     \le (B_n+\epsilon)\log\operatorname{rad}\left(\prod_i|a_i|\right)
+          +O_{n,\epsilon}(1).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $H\subset\mathbf P^{n-1}$ be the sum-zero hyperplane, and let $U$
+be the open locus in $H$ where no proper nonempty subsum vanishes.
+Prove the bound on $U(\mathbf Q)\cap X$ for closed
+$\mathbf Q$-subvarieties $X\subset H$ by induction on their dimension,
+allowing the constant to depend on $X$. For zero-dimensional $X$ the set of rational points is finite.
+Pass to irreducible components and discard any disjoint from $U$.
+If the rational points in question fail to be dense, apply induction to their Zariski closure.
+If $X$ is integral with dense rational points, its smooth locus
+contains a rational point. This point lies on a unique geometric
+component, which is therefore Galois invariant. Since the geometric
+components are conjugate and $X$ is geometrically reduced in
+characteristic zero, $X$ is geometrically integral.
+
+Choose a projective resolution $\pi:Y\to X$ with
+$D=(\pi^{-1}\{\prod_i x_i=0\})_{\rm red}$ simple normal crossings.
+Resolve $X$ first and then take an embedded resolution of the
+pullback of the coordinate boundary. Only components lying over that
+boundary enter $D$. The bundle $L=\pi^*\mathcal O_X(1)$ is
+big since $\pi$ is birational, and the pulled-back coordinate sections satisfy the lemma after
+base change to $\overline{\mathbf Q}$. Global sections commute with
+field extension, so $m(K_Y+D)-L$ has a nonzero section over $\mathbf Q$
+for some $m\le B_n$. Off its zero divisor the associated height is
+bounded below, giving $h_L\le m h_{K_Y+D}+O(1)$.
+
+Fix rational $0<\eta<1/B_n$ so small that
+$B_n/(1-B_n\eta)\le B_n+\epsilon$. For a rational point $y$ off the two
+exceptional sets, the hypothesis gives
+\[
+    (1-m\eta)h_L(y)\le mN^{(1)}(D,y)+O(1).
+\]
+After inverting finitely many primes, the proper models and the
+morphism to projective space extend over the base, and the support
+of the closure of $D$ is the inverse image of the coordinate boundary.
+Indeed, the two defining ideals have the same radical on the generic
+fibre, so each ideal contains a power of the other. These inclusions
+extend after clearing denominators on a finite affine cover.
+Let $a$ be a primitive representative of $\pi(y)$. Its coordinates
+do not all vanish modulo any prime. By properness and compatibility
+of reduction with $\pi$, at each good prime $p$ the reduction of $y$
+lies on the boundary if and only if $p\mid\prod_i a_i$.
+Thus $N^{(1)}(D,y)=R(a)+O(1)$.
+Also $h_L(y)=\log\max_i|a_i|+O(1)$. The ratio $m/(1-m\eta)$ is
+increasing on the relevant interval, so the desired estimate follows.
+Over the isomorphism locus of $\pi$ every rational point lifts to a
+rational point. Its complement is a proper closed subset of $X$.
+The two exceptional sets on $Y$ have closed images by properness,
+of dimension at most $\dim Y-1=\dim X-1$. Apply induction to the
+union of these images and the complement of the isomorphism locus.
+There are only finitely many components at each step and the
+dimension strictly decreases. Starting with $X=H$ gives a constant
+depending only on $n$ and $\epsilon$.
+For any fixed $\epsilon>0$ the bound implies that $R(a)\to\infty$
+as $h(a)\to\infty$. Dividing by $R(a)$, taking the limsup and then
+letting $\epsilon\downarrow0$ gives $Q_{A(n)}\le B_n$.
+\end{proof}
+
+\begin{corollary}\label{cor:strong}
+Under the same hypothesis, Browkin's strong $n$-conjecture holds with
+$Q_{B(n)}\le B_n$.
+\end{corollary}
+
+\begin{proof}
+For a pairwise coprime tuple of nonzero integers summing to zero, split
+the indices into minimal zero-sum blocks. Choose a block containing
+an entry of largest absolute value. Every block is primitive. If the
+chosen block has size two, both its entries have absolute value one.
+Otherwise apply the theorem to the chosen block, whose radical and
+coefficient are bounded by those of the full tuple. The resulting
+estimate also shows that bounded radicals allow only finitely many
+tuples. Hence along distinct tuples with radical greater than one we
+may divide by the logarithm of the radical, take the upper limit,
+and let $\epsilon$ tend to zero.
+\end{proof}
+
+\subsection{The bound away from curves spanning the hyperplane}
+\begin{corollary}\label{cor:curves}
+Assume Hypothesis~\ref{hyp:v}. For $n\ge4$ and $\epsilon>0$ there is a finite collection of geometrically integral curves over $\mathbf Q$ spanning $H$ such that
+\[
+ h(a)\le \left(\binom{n-2}{2}+\epsilon\right)R(a)+O_{n,\epsilon}(1)
+\]
+for every $a\in A(n)$ whose projective point lies off those curves.
+\end{corollary}
+\begin{proof}
+Repeat the proof of Theorem~\ref{thm:height} with target coefficient
+$\binom{n-2}{2}+\epsilon$, choosing $\eta$ accordingly. At each step
+first pass to the Zariski closure of the rational points in $U$
+and its irreducible components with dense rational points.
+Retain each curve spanning $H$ and stop the induction on that component.
+On every other positive-dimensional component the bound following
+Proposition~\ref{prop:dim} applies. The induction has finite depth
+and finitely many components at each step. The zero-dimensional
+components contribute only finitely many points.
+\end{proof}
+
+\section{The sharp four-term case}
+Let $t=2^j$ for $j\ge1$ and $c=1+t$. The classical cubic identity used in \cite[Remark 5(2)]{hks} gives
+\[
+ a=(1,t^3,-c^3,3tc)\in A(4).
+\]
+Indeed there is one negative entry, of absolute value equal to the sum of all three positive entries. A proper vanishing subsum is impossible. The first entry proves primitivity. Since $3tc<c^3$,
+\[
+ h(a)=3\log c,\qquad
+ R(a)=\log\operatorname{rad}(6c)\le \log c+\log 6 .
+\]
+This proves $Q_{A(4)}\ge3$ unconditionally. Theorem~\ref{thm:height} with $B_4=3$ gives $Q_{A(4)}=3$ under Hypothesis~\ref{hyp:v}. These tuples are not pairwise coprime.
+
+To see that Lemma~\ref{lem:det} is sharp, homogenize the four entries.
+\[
+ [u:v]\longmapsto[u^3:v^3:-(u+v)^3:3uv(u+v)].
+\]
+The sections generate $\mathcal O_{\mathbf P^1}(3)$ and have rank three. The reduced boundary consists of the zeros of $uv(u+v)$, so $\deg(K_{\mathbf P^1}+D)=1$. A nonzero section of $m(K_{\mathbf P^1}+D)-L$ requires $m\ge3$.
+
+
+\section{The five- and six-term exponents are attained on curves}
+For $n=5,6$, the coefficients $\binom{n-2}{2}$ in
+Corollary~\ref{cor:curves} are respectively $3$ and $6$, strictly
+below the lower bounds $5$ and $7$ of \cite[Theorem 1]{bb}.
+
+Let $C\subset H$ be a geometrically integral projective curve over $\mathbf Q$ meeting $U$. Let $Y$ be its normalization, $L$ the pullback of $\mathcal O(1)$ and $D$ the reduced inverse image of the coordinate boundary. Put
+\[
+ \ell=\deg L,\qquad s=\deg D,\qquad g=g(Y),\qquad
+ \lambda(C)=\frac{\ell}{2g-2+s}.
+\]
+Here $s$ counts geometric points. The denominator is positive by Lemma~\ref{lem:det}, since $\ell>0$. Suppose $C(\mathbf Q)$ is infinite. Define $Q(C)$ as the upper limit of $h(a)/R(a)$ along primitive representatives of $U(\mathbf Q)\cap C$ of unbounded height. Since $C$ meets $U$, both $C\setminus U$ and the singular locus of $C$ are finite. We may thus compute $Q(C)$ on the normalization after deleting finitely many points.
+
+\begin{lemma}\label{lem:slope}
+For every such curve with infinitely many rational points,
+$Q(C)\ge\lambda(C)$ unconditionally. Under Hypothesis~\ref{hyp:v} equality holds.
+\end{lemma}
+\begin{proof}
+The normalization has infinitely many rational points. By Faltings' theorem \cite{falt}, $g$ is zero or one. On a smooth projective curve, for any divisor $M$ we have
+\[
+ \lim_{h_L(P)\to\infty}\frac{h_M(P)}{h_L(P)}
+       =\frac{\deg M}{\ell}.
+\]
+For rationals $a<\deg M/\ell<b$, both $M-aL$ and $bL-M$ are ample
+after clearing denominators. Their heights are bounded below, so
+$a h_L-O(1)\le h_M\le b h_L+O(1)$, proving the limit.
+Put $\delta=(2g-2+s)/\ell>0$. For each rational $0<\eta<\delta$,
+Hypothesis~\ref{hyp:v} excludes only finitely many points.
+Using $N^{(1)}(D,P)=R(a)+O(1)$ as in Theorem~\ref{thm:height}
+and $h_L(P)=h(a)+O(1)$, we obtain
+\[
+ \liminf_{h(a)\to\infty}\frac{R(a)}{h(a)}\ge\delta-\eta>0
+ \qquad\text{on } C.
+\]
+Taking reciprocals and letting $\eta\downarrow0$ gives
+$Q(C)\le\lambda(C)$.
+
+For genus one the reverse inequality follows from $R(a)\le h_D(P)+O(1)$ and the same comparison for $M=D$. Indeed the full finite local heights count each contact with multiplicity, while the remaining local heights for an effective divisor are bounded below. Thus $\limsup R(a)/h(a)\le s/\ell$, giving $Q(C)\ge\ell/s$. For genus zero, identify $Y$ with $\mathbf P^1$ using a rational point. Choose a squarefree binary form $G\in\mathbf Z[X,Y]$ of degree $s$ cutting out $D$. For primitive coordinates $[x:y]$ off $D$ and $B=\max(|x|,|y|)$ we have
+\[
+ h(a)=\ell\log B+O(1),\qquad
+ R(a)=\log\operatorname{rad}(G(x,y))+O(1).
+\]
+We construct points with $B\to\infty$ and $\log\operatorname{rad}(G(x,y))\le(s-2)\log B+O(1)$.
+
+If the boundary points are all rational, send two to $0$ and $\infty$. The new form is $XY$ times a form of degree $s-2$. Take $[x:y]=[p^j:1]$ for a fixed prime $p$. After discarding finitely many $j$, the points map into $U$ and avoid the exceptional points of the normalization. The factor $XY$ adds at most $\log p$ to the logarithmic radical. The remaining factor has absolute value $O(B^{s-2})$.
+
+Otherwise choose a nonrational boundary point, with irreducible polynomial of degree at least two. At a prime $p$ splitting completely in its splitting field and avoiding the discriminant and leading coefficient, it has a root $\alpha\in\mathbf Z_p\setminus\mathbf Q$. Such primes exist by Chebotarev. Fix this $p$. Division by the monic polynomial $X-\alpha Y$ in $\mathbf Z_p[Y][X]$ gives zero remainder since $G(\alpha,1)=0$. For each $m\ge1$ reduce $u-\alpha v$ modulo $p^m$ on the grid $0\le u,v\le\lceil p^{m/2}\rceil$. Two distinct pairs have the same residue. Their difference $(x_0,y_0)$ satisfies
+\[
+ v_p(x_0-\alpha y_0)\ge m,\qquad
+ 0<\max(|x_0|,|y_0|)\le 2p^{m/2}.
+\]
+Divide by $b=\gcd(x_0,y_0)>0$ and write $t=v_p(b)$. Then
+\[
+ v_p(x-\alpha y)\ge m-t,\qquad
+ 2\log B\le (m-2t)\log p+2\log 2 .
+\]
+Since $p^t\le b\le 2p^{m/2}$, we have $m-t\to\infty$.
+If $B$ were bounded along a subsequence, some fixed nonzero pair
+$(x,y)$ would recur infinitely often, forcing $x=\alpha y$,
+contrary to $\alpha\notin\mathbf Q$. Hence $B\to\infty$.
+We may discard the finitely many forbidden points, in particular
+those with $G(x,y)=0$. Now $v_p(G(x,y))\ge m-t$, whereas the
+radical counts $p$ only once. Since $|G(x,y)|\ll_G B^s$, we get
+\[
+ \log\operatorname{rad}(G(x,y))
+ \le s\log B-(m-t-1)\log p+O(1)
+ \le (s-2)\log B+O(1).
+\]
+Indeed, $2\log B-(m-t-1)\log p\le (1-t)\log p+2\log 2$,
+which is bounded above independently of $m$. As $s\ge3$, this
+sequence gives $Q(C)\ge\ell/(s-2)$.
+\end{proof}
+
+\begin{theorem}\label{thm:max}
+Assume Hypothesis~\ref{hyp:v}. For $n=5,6$ the value $Q_{A(n)}$ is rational. More precisely, there is a finite nonempty collection $\mathcal C$ of curves as above, spanning $H$ and having infinitely many rational points, for which
+\[
+ Q_{A(n)}=\max_{C\in\mathcal C}\frac{\deg C}{2g(Y_C)-2+\deg D_C}.
+\]
+\end{theorem}
+\begin{proof}
+Fix $\epsilon=1/2$ in Corollary~\ref{cor:curves}. Choose a sequence
+in $A(n)$ with heights tending to infinity and quotients tending to
+$Q_{A(n)}$. By \cite[Theorem 1]{bb}, $Q_{A(n)}\ge 2n-5$.
+An infinite subsequence outside the resulting curves would have
+limsup at most $7/2$ for $n=5$ and $13/2$ for $n=6$, respectively,
+contradicting this lower bound. Some curve therefore contains an
+infinite subsequence. Retain all curves meeting $U$ with infinitely
+many rational points. Each satisfies $Q(C)\le Q_{A(n)}$, and the
+curve containing the subsequence gives equality. Apply
+Lemma~\ref{lem:slope}, noting that $\ell=\deg C$ since the
+normalization is birational.
+\end{proof}
+
+Under Hypothesis~\ref{hyp:v} we thus have
+$5\le Q_{A(5)}\le6$ and $7\le Q_{A(6)}\le10$.
+Theorem~\ref{thm:max} reduces the exact values to the degrees,
+genera and reduced boundary degrees of the curves in $\mathcal C$.
+
+\section{A consequence for sums of perfect powers}
+\begin{corollary}
+Assume Hypothesis~\ref{hyp:v}. Fix $n\ge3$ and integers $e_i\ge2$ with $\sigma=\sum_i e_i^{-1}<1/B_n$. There are only finitely many tuples of positive integers $x_i$ and signs $\varepsilon_i\in\{-1,1\}$ for which
+\[
+ \sum_{i=1}^n\varepsilon_i x_i^{e_i}=0,\qquad
+ \gcd(x_1,\ldots,x_n)=1,
+\]
+and no nonempty proper subsum vanishes. With pairwise coprimality one can drop the subsum restriction.
+\end{corollary}
+\begin{proof}
+Put $a_i=\varepsilon_i x_i^{e_i}$. Each $a_i$ has the same prime divisors as $x_i$, so the relevant coprimality condition is preserved. Then $R(a)\le\sum_i\log x_i\le\sigma h(a)$. Choose $\epsilon>0$ with $(B_n+\epsilon)\sigma<1$. Theorem~\ref{thm:height} or the pointwise bound in the proof of Corollary~\ref{cor:strong} gives $(1-(B_n+\epsilon)\sigma)h(a)\le O_{n,\epsilon}(1)$. A bounded height bounds each base, and there are finitely many choices of signs.
+\end{proof}
+
+\section*{Use of artificial intelligence}
+GPT-6.3 Astra provided the proof presented in this paper. The authors
+revised and formalized the proof.
+
+\begin{thebibliography}{11}
+\bibitem{browkin} J. Browkin, The $abc$-conjecture, in \emph{Number Theory},
+R. P. Bambah, V. C. Dumir and R. J. Hans-Gill (eds.), 2000, 75--105.
+\bibitem{bb} J. Browkin and J. Brzezi\'nski, Some remarks on the $abc$-conjecture, \emph{Math. Comp.} \textbf{62} (1994), 931--939.
+\bibitem{bm} W. D. Brownawell and D. W. Masser, Vanishing sums in function fields, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{100} (1986), 427--434.
+\bibitem{deb} M. de Bondt, Another generalization of Mason's ABC-theorem, \href{https://arxiv.org/abs/0707.0434v3}{arXiv:0707.0434v3}, 2023.
+\bibitem{falt} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern, \emph{Invent. Math.} \textbf{73} (1983), 349--366.
+\bibitem{goel} D. Goel, Breaking the exponential barrier for unit equations and toric Mordell--Lang. Iterated sumsets are near-maximal, \href{https://hexagonmath.org/2612.01634v1}{Hexagon 2612.01634v1}, 2026.
+\bibitem{hen} A. Henriksson, \href{https://zenodo.org/records/25138614/files/RadicalSums.pdf}{Radicals of zero sums and the four-term conjecture}, preprint, 13 December 2026, Lemma 4.
+\bibitem{hks} R. H\"olzl, S. Kleine and F. Stephan, Improved lower bounds for strong $n$-conjectures, \href{https://arxiv.org/abs/2409.13439v2}{arXiv:2409.13439v2}, 2025.
+\bibitem{hs} M. Hindry and J. H. Silverman, \emph{Diophantine Geometry. An Introduction}, Graduate Texts in Mathematics 201, Springer, 2000.
+\bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang}, preprint, 11 December 2026, Theorem A.
+\bibitem{vojta} P. Vojta, A more general $abc$ conjecture, \emph{Int. Math. Res. Not.} \textbf{1998} (1998), 1103--1116. \href{https://arxiv.org/abs/math/9806171}{arXiv:math/9806171}.
+\end{thebibliography}
+\end{document}
