@@ -18,10 +18,10 @@ $$
 
 $$
 h(a)=\log\max_i|a_i|,\qquad
-R(a)=\log\operatorname{rad}(a_1\cdots a_n),
+R(a)=\log\mathrm{rad}(a_1\cdots a_n),
 $$
 
-其中 $\operatorname{rad}(m)$ 为整除 $m$ 的不同正素数之积。
+其中 $\mathrm{rad}(m)$ 为整除 $m$ 的不同正素数之积。
 
 在有理点的截断 Vojta 不等式（假设 3.1）下，对任意 $\varepsilon>0$ 和所有 $a\in A(n)$，定理 3.2 给出
 
